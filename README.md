@@ -65,6 +65,6 @@ Switched from Heroku on 2026-11-14. Apex `A` 185.199.108–111.153 and `AAAA` 26
 
 ## Known gaps from the recovery
 
-- 6 posts are excerpt-only (they show a notice).
+- 5 posts are excerpt-only (they show a notice). “We’re Agile, We do Scrum” was restored from the full AIS article supplied by the author; the original recovery snapshot is preserved under `recovery/`.
 - 173 images were never archived; those `<img>` tags still point at the dead original URLs. List: `recovery/content/images-missing.txt`.
 - No comments.
