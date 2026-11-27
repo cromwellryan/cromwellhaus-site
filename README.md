@@ -49,7 +49,7 @@ Optional front matter: `redirect_from: ["/old-path"]` adds 301s to `_redirects`;
 
 `permalink` is optional; without it Eleventy uses `/posts/2026-11-20-my-post/`. Markdown is not run through a template engine, so `{{ }}` in code samples is safe.
 
-Recovered posts carry extra front matter (`original_urls`, `wayback_source`, `excerpt_only`). The post layout uses the last two to show a provenance link and an "excerpt only" notice; delete them from a post once you've restored or rewritten it.
+Recovered posts carry extra front matter (`original_urls`, `wayback_source`, `excerpt_only`). The post layout uses `excerpt_only` to show an "excerpt only" notice; clear that flag once you have restored or rewritten the full post. The `wayback_source` field is retained as recovery metadata but is not displayed on the site.
 
 ## Deploying
 
