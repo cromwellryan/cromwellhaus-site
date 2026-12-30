@@ -9,25 +9,27 @@ npm install
 npm start          # dev server with live reload at http://localhost:8080
 npm run build      # static output in _site/
 npm run check-links  # fail on broken internal links/images in _site/
+npm run check-search # verify sitemap, canonical URLs and robots.txt
 ```
 
 ## Layout
 
 ```
 src/
-  posts/YYYY-MM-DD-slug.md   179 posts; URL comes from `permalink` (/YYYY/MM/slug/, same as WordPress)
+  posts/YYYY-MM-DD-slug.md   URL comes from `permalink` (/YYYY/MM/slug/, same as WordPress)
   pages/*.md                 About, Presentations, etc. (each sets its own `permalink`)
   images/                    recovered images, referenced as /images/...
   _includes/layouts/         base, post, page (Nunjucks)
-  _data/site.json            title, description, URL, nav
+  _data/site.js            title, description, URL, nav
   css/style.css              the only stylesheet (light + dark)
   index.njk                  home, 10 per page (/page/N/)
   archive.njk, categories.njk, category.njk
   feed.njk                   Atom feed at /feed.xml
+  sitemap.njk, robots.njk    generated sitemap and crawler discovery file
   redirects.njk              _redirects: /feed/ and old Community Server .aspx URLs -> new permalinks
 scripts/check-links.mjs      internal link checker (run in CI)
 recovery/                    Wayback captures + extraction scripts; not part of the build
-.github/workflows/build.yml  CI: npm ci, build, check-links on every push and PR
+.github/workflows/build.yml  CI: npm ci, build, check-links and check-search on every push and PR
 ```
 
 ## Writing a new post
@@ -68,3 +70,7 @@ Switched from Heroku on 2026-11-14. Apex `A` 185.199.108–111.153 and `AAAA` 26
 - 5 posts are excerpt-only (they show a notice). “We’re Agile, We do Scrum” was restored from the full AIS article supplied by the author; the original recovery snapshot is preserved under `recovery/`.
 - 173 images were never archived; those `<img>` tags still point at the dead original URLs. List: `recovery/content/images-missing.txt`.
 - No comments.
+
+## Search indexing
+
+`/sitemap.xml` lists self-canonical public HTML pages, including individual articles, category archives and paginated listings. Redirect stubs, external-only entries, the feed and the custom 404 page are excluded. `/robots.txt` allows crawling and advertises the sitemap. CI verifies that the sitemap matches the generated indexable HTML. Submit `https://cromwellhaus.com/sitemap.xml` in Google Search Console.
