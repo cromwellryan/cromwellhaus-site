@@ -5,7 +5,8 @@
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy",
-    "check-links": "node scripts/check-links.mjs _site ${PATH_PREFIX:-/}"
+    "check-links": "node scripts/check-links.mjs _site ${PATH_PREFIX:-/}",
+    "check-search": "node scripts/check-search.mjs _site"
   },
   "license": "UNLICENSED",
   "type": "module",
